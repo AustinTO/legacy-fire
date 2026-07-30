@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { capabilities, projectPhotos, services } from '../data/site';
+const marqueeServices = ['Kitchen suppression', 'Inspection & maintenance', 'Extinguisher service', 'Emergency lighting'];
+const marqueeItems = Array.from({ length: 6 }, () => marqueeServices).flat();
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="hero__image" role="img" aria-label="Large commercial warehouse interior"></div>
+    <div class="hero__veil"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <img class="hero__brand-watermark" src="/brand/legacy-logo-full.svg?v=2" alt="" aria-hidden="true" />
+    <div class="shell hero__inner">
+      <div class="hero__content">
+        <p class="hero__kicker"><span></span>Columbia, South Carolina</p>
+        <h1>Protection built to <em>outlast</em> the building.</h1>
+        <p class="hero__intro">Commercial kitchen suppression, inspections, extinguishers, emergency lighting, and responsive service from a local team that treats every detail as consequential.</p>
+        <div class="hero__actions">
+          <a class="button" href="/contact">Request service <ArrowIcon /></a>
+          <a class="text-link text-link--light" href="/services">Explore services <span>↘</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__marquee" aria-hidden="true">
+      <div>
+        {marqueeItems.map((service) => <><span>{service}</span><i></i></>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-band">
+    <div class="shell trust-band__grid">
+      <div><strong>Local</strong><span>Columbia-based service</span></div>
+      <div><strong>Certified</strong><span>CORE &amp; TANK system training</span></div>
+      <div><strong>Responsive</strong><span>Service when downtime matters</span></div>
+      <div><strong>Complete</strong><span>Sales through repair</span></div>
+    </div>
+  </section>
+
+  <section class="section story-preview">
+    <div class="shell">
+      <SectionHeading eyebrow="Our story" title="More than a service provider. A partner in what comes next." />
+      <div class="story-grid">
+        <div class="story-grid__copy reveal">
+          <p class="lead">At Legacy Fire Protection, the work is about more than equipment. It is about protecting the people, property, and plans that depend on it.</p>
+          <p>We listen first, work around the real conditions of the property, and keep communication straightforward from the first call through inspection, installation, repair, or final handoff.</p>
+          <a class="text-link" href="/about">Read our story <ArrowIcon /></a>
+        </div>
+        <div class="story-collage reveal">
+          <figure class="story-collage__main"><img src="/images/legacy-kitchen-install.webp" alt="Legacy Fire Protection commercial kitchen suppression installation" loading="lazy" /></figure>
+          <figure class="story-collage__detail"><img src="/images/legacy-system-tanks.webp" alt="Commercial kitchen suppression tanks and control components" loading="lazy" /></figure>
+          <div class="story-collage__stamp"><span>Actual</span><strong>field work</strong><small>Columbia · SC</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-preview">
+    <div class="shell">
+      <SectionHeading eyebrow="Core services" title="The systems people count on when seconds matter." intro="Focused commercial fire protection for kitchens, workplaces, and the equipment people depend on in an emergency." />
+      <div class="service-stack">
+        {services.map((service) => (
+          <article class="service-card reveal">
+            <a href={service.href} aria-label={`Learn about ${service.title}`}>
+              <div class="service-card__image"><img src={service.image} alt="" loading="lazy" /></div>
+              <div class="service-card__body">
+                <span class="service-card__number">{service.number}</span>
+                <div>
+                  <h3>{service.title}</h3>
+                  <p>{service.short}</p>
+                </div>
+                <span class="service-card__arrow"><ArrowIcon /></span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="credential-section section">
+    <div class="shell credential-grid">
+      <div class="credential-card reveal">
+        <div class="credential-card__top">
+          <span>Factory training</span>
+          <strong>CORE<br />+ TANK</strong>
+        </div>
+        <p>Commercial kitchen fire system installation and inspection capability supported by CaptiveAire factory training.</p>
+        <small>Credentialed training completed in 2024</small>
+      </div>
+      <div class="credential-copy reveal">
+        <p class="eyebrow">Qualified where it counts</p>
+        <h2>Specialized kitchen protection, backed by hands-on system knowledge.</h2>
+        <p>Legacy Fire Protection’s field experience includes commercial hood systems, appliance coverage, suppression tanks, pull stations, discharge response, and system restoration. That practical scope is reinforced by factory training for CORE and TANK commercial kitchen fire systems.</p>
+        <div class="capability-row">
+          {capabilities.map((item) => <span>{item}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="field-preview section">
+    <div class="shell">
+      <SectionHeading eyebrow="From the field" title="Real work. Real kitchens. Real readiness." intro="A look at Legacy Fire Protection installations, inspections, components, and responsive service work." />
+      <div class="field-preview__grid">
+        {projectPhotos.slice(0, 4).map((photo, index) => (
+          <figure class:list={['field-photo reveal', { 'field-photo--wide': index === 0 }]}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <figcaption><span>0{index + 1}</span>{photo.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="field-preview__action reveal"><a class="text-link" href="/work">View field work <ArrowIcon /></a></div>
+    </div>
+  </section>
+
+  <section class="response-story">
+    <div class="response-story__image" role="img" aria-label="Commercial kitchen during fire suppression system restoration"></div>
+    <div class="response-story__veil"></div>
+    <div class="shell response-story__inner reveal">
+      <span class="response-story__index">Service note / 01</span>
+      <p class="eyebrow eyebrow--light">When downtime is not an option</p>
+      <h2>Quick response after a kitchen system discharge.</h2>
+      <p>When a restaurant suppression system discharged, Legacy Fire Protection responded quickly to help move the kitchen toward safe restoration and service. That is the standard: understand the urgency, communicate clearly, and get to work.</p>
+      <a class="button button--cream" href="/contact">Request responsive service <ArrowIcon /></a>
+    </div>
+  </section>
+
+  <section class="process section">
+    <div class="shell process__grid">
+      <div class="process__intro reveal">
+        <p class="eyebrow">How we work</p>
+        <h2>Clear steps. No unnecessary friction.</h2>
+        <p>Every property is different. The process should still feel organized, accountable, and easy to understand.</p>
+      </div>
+      <ol class="process__list">
+        <li class="reveal"><span>01</span><div><h3>Listen</h3><p>We start with the equipment, property conditions, timeline, and immediate service need.</p></div></li>
+        <li class="reveal"><span>02</span><div><h3>Assess</h3><p>We inspect the situation, define the work, and explain the practical path forward.</p></div></li>
+        <li class="reveal"><span>03</span><div><h3>Deliver</h3><p>Installation, maintenance, or repair is completed with care and respect for the operating space.</p></div></li>
+        <li class="reveal"><span>04</span><div><h3>Document</h3><p>We close with clear service records, findings, and next steps for continued readiness.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="image-break" aria-label="Fire suppression equipment room">
+    <div class="image-break__image"></div>
+    <div class="shell image-break__content reveal">
+      <p class="eyebrow eyebrow--light">The long view</p>
+      <blockquote>“Together, let’s build a legacy.”</blockquote>
+      <a class="button button--cream" href="/contact">Talk with our team <ArrowIcon /></a>
+    </div>
+  </section>
+
+  <ContactBlock />
+</BaseLayout>

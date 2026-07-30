@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+---
+<BaseLayout title="About" description="Learn about Legacy Fire Protection and its practical, people-first approach to commercial fire protection in Columbia, South Carolina.">
+  <section class="page-hero page-hero--about">
+    <div class="shell page-hero__inner">
+      <p class="hero__kicker"><span></span>Our story</p>
+      <h1>Protecting more than property. <em>Supporting the legacy behind it.</em></h1>
+      <p>Legacy Fire Protection brings specialized commercial kitchen experience, responsive service, and straightforward communication to the systems businesses rely on when seconds matter.</p>
+    </div>
+  </section>
+
+  <section class="section about-story">
+    <div class="shell">
+      <SectionHeading eyebrow="Why Legacy" title="A lasting standard starts with how you show up." />
+      <div class="about-story__grid">
+        <div class="about-story__copy reveal">
+          <p class="lead">At Legacy Fire Protection, we are more than a service provider. We are partners in the work of protecting what people have built.</p>
+          <p>Our field work includes commercial kitchen suppression installations, system inspections, maintenance, repairs, extinguisher service, emergency lighting support, and rapid response when an operating business cannot afford unnecessary downtime.</p>
+          <p>Our name is a reminder to think beyond the immediate task: communicate clearly, work deliberately, document the details, and build relationships that deserve to continue.</p>
+        </div>
+        <figure class="about-story__image reveal"><img src="/images/legacy-kitchen-hood.webp" alt="Commercial kitchen suppression system installed above a cooking line" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-proof section">
+    <div class="shell about-proof__grid">
+      <div class="about-proof__image reveal"><img src="/images/legacy-system-tanks.webp" alt="Commercial kitchen suppression system tanks" loading="lazy" /></div>
+      <div class="about-proof__copy reveal">
+        <p class="eyebrow">Specialized capability</p>
+        <h2>Experience at the intersection of protection and operations.</h2>
+        <p>Restaurant systems have to protect high-heat appliances, hoods, ducts, staff, and customers without losing sight of the realities of an active commercial kitchen. Legacy combines field experience with factory training for CORE and TANK commercial kitchen fire systems.</p>
+        <dl>
+          <div><dt>Focus</dt><dd>Commercial kitchen fire suppression</dd></div>
+          <div><dt>Capability</dt><dd>Installation, inspection, maintenance, and repair</dd></div>
+          <div><dt>Home base</dt><dd>Columbia, South Carolina</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="values section">
+    <div class="shell">
+      <p class="eyebrow reveal">What guides the work</p>
+      <div class="values__grid">
+        <article class="reveal"><span>01</span><h3>Care</h3><p>We treat the details as consequential because, in fire protection, they are.</p></article>
+        <article class="reveal"><span>02</span><h3>Clarity</h3><p>Clients should understand what is happening, what comes next, and who to call.</p></article>
+        <article class="reveal"><span>03</span><h3>Response</h3><p>When a system issue affects operations, urgency and communication matter.</p></article>
+        <article class="reveal"><span>04</span><h3>Legacy</h3><p>We build for more than the handoff. We build for the people who will rely on the work later.</p></article>
+      </div>
+    </div>
+  </section>
+  <ContactBlock />
+</BaseLayout>

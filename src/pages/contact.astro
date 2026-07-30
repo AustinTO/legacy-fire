@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Contact" description="Contact Legacy Fire Protection in Columbia, South Carolina for kitchen suppression, inspections, extinguisher service, emergency lighting, installation, maintenance, or repair.">
+  <section class="page-hero page-hero--contact">
+    <div class="shell page-hero__inner">
+      <p class="hero__kicker"><span></span>Get in touch</p>
+      <h1>Tell us what needs <em>protecting.</em></h1>
+      <p>Reach out for a new installation, recurring inspection, equipment service, repair, or a responsive next step after a kitchen suppression event.</p>
+    </div>
+  </section>
+  <ContactBlock />
+  <section class="contact-details section">
+    <div class="shell contact-details__grid">
+      <article><span>01 / Visit</span><h2>Columbia, SC</h2><p>{site.address}</p><a class="text-link" href={site.mapsUrl} target="_blank" rel="noreferrer">Open directions ↗</a></article>
+      <article><span>02 / Hours</span><h2>Weekdays</h2><p>{site.hours}</p><a class="text-link" href={site.facebookUrl} target="_blank" rel="noreferrer">Facebook updates ↗</a></article>
+      <article><span>03 / Direct</span><h2>Call or email</h2><p><a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p></article>
+    </div>
+  </section>
+</BaseLayout>

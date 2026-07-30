@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import { projectPhotos } from '../data/site';
+---
+<BaseLayout title="Field Work" description="See commercial kitchen suppression installations, inspections, equipment, and service work completed by Legacy Fire Protection in South Carolina.">
+  <section class="page-hero page-hero--work">
+    <div class="shell page-hero__inner">
+      <p class="hero__kicker"><span></span>From the field</p>
+      <h1>Protection you can <em>see in the details.</em></h1>
+      <p>Actual Legacy Fire Protection field photography from commercial kitchen installations, system components, inspection work, and post-discharge response.</p>
+    </div>
+  </section>
+
+  <section class="section work-intro">
+    <div class="shell">
+      <SectionHeading eyebrow="Selected work" title="Built for real operating environments." intro="Restaurants cannot pause indefinitely. Fire protection work has to account for access, equipment layout, cleanliness, documentation, and the urgency of returning a space to safe operation." />
+      <div class="work-gallery">
+        {projectPhotos.map((photo, index) => (
+          <figure class:list={['work-gallery__item reveal', { 'work-gallery__item--large': index === 0 || index === 5 }]}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <figcaption><span>0{index + 1}</span><strong>{photo.label}</strong></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="case-study section">
+    <div class="shell case-study__grid">
+      <div class="case-study__media reveal">
+        <img src="/images/legacy-kitchen-response.webp" alt="Commercial kitchen hood during suppression system restoration" loading="lazy" />
+      </div>
+      <div class="case-study__copy reveal">
+        <p class="eyebrow">Response case note</p>
+        <span class="case-study__tag">Restaurant kitchen · system discharge</span>
+        <h2>From unexpected discharge toward safe reopening.</h2>
+        <p class="lead">A discharged kitchen suppression system creates an immediate operational and safety problem. Legacy Fire Protection responded quickly to assess the affected system and begin the path toward restoration.</p>
+        <p>The exact scope of every event is different. The working principles stay consistent: respond, identify what happened, communicate what is required, restore the protection system correctly, and document the work.</p>
+        <a class="text-link" href="/contact">Request service <ArrowIcon /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-quote">
+    <div class="shell reveal">
+      <span>Field standard / 01</span>
+      <blockquote>Good fire protection work should look deliberate before it is ever asked to perform.</blockquote>
+    </div>
+  </section>
+  <ContactBlock />
+</BaseLayout>

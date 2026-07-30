@@ -1,0 +1,31 @@
+---
+import BrandMark from './BrandMark.astro';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="shell footer__main">
+    <div class="footer__brand">
+      <BrandMark inverse />
+      <p>Commercial fire protection built with care, responsive service, and the long view.</p>
+    </div>
+    <div class="footer__column">
+      <p class="eyebrow">Explore</p>
+      <a href="/services">Services</a>
+      <a href="/work">Field work</a>
+      <a href="/about">Our story</a>
+      <a href="/contact">Get in touch</a>
+    </div>
+    <div class="footer__column footer__contact">
+      <p class="eyebrow">Contact</p>
+      <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.mapsUrl} target="_blank" rel="noreferrer">{site.address}</a>
+      <a href={site.facebookUrl} target="_blank" rel="noreferrer">Follow on Facebook ↗</a>
+    </div>
+  </div>
+  <div class="shell footer__bottom">
+    <span>© {year} Legacy Fire Protection LLC</span>
+    <span>Columbia, South Carolina</span>
+  </div>
+</footer>

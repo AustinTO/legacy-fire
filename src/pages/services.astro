@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import { capabilities, services } from '../data/site';
+---
+<BaseLayout title="Commercial Fire Protection Services" description="Commercial kitchen fire suppression, inspections, maintenance, fire extinguisher service, emergency lighting, installation, and repair in Columbia, South Carolina.">
+  <section class="page-hero page-hero--services">
+    <div class="shell page-hero__inner">
+      <p class="hero__kicker"><span></span>What we do</p>
+      <h1>Focused fire protection. <em>Built around the property.</em></h1>
+      <p>Commercial kitchen systems, recurring service, extinguishers, and emergency lighting handled with a direct, practical standard from assessment through documentation.</p>
+    </div>
+  </section>
+
+  <section class="capability-band" aria-label="Service capabilities">
+    <div class="shell capability-band__inner">
+      <p>Full-service capability</p>
+      <div>{capabilities.map((item) => <span>{item}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="section services-detail">
+    <div class="shell">
+      <SectionHeading eyebrow="Our services" title="The essentials, handled with intention." intro="A focused range of services for restaurant operators, property teams, contractors, and commercial facilities." />
+      {services.map((service, index) => (
+        <article class:list={['service-detail', { reverse: index % 2 === 1 }]} id={service.slug}>
+          <div class="service-detail__image reveal"><img src={service.image} alt={service.title} loading="lazy" /></div>
+          <div class="service-detail__content reveal">
+            <span class="service-detail__number">{service.number}</span>
+            <h2>{service.title}</h2>
+            <p class="lead">{service.description}</p>
+            <ul>{service.items.map((item) => <li>{item}</li>)}</ul>
+            <a class="text-link" href="/contact">Discuss your service need <ArrowIcon /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="system-focus section">
+    <div class="shell system-focus__grid">
+      <div class="system-focus__visual reveal">
+        <img src="/images/legacy-system-tanks.webp" alt="Commercial kitchen fire suppression tanks and control hardware" loading="lazy" />
+        <span>Actual Legacy field work</span>
+      </div>
+      <div class="system-focus__copy reveal">
+        <p class="eyebrow">Commercial kitchen focus</p>
+        <h2>Coverage is only as strong as the details behind it.</h2>
+        <p>Kitchen suppression work can involve detection lines, appliance-specific nozzles, agent storage, manual activation, fuel or power shutoff interfaces, hood coverage, and documentation. Legacy Fire Protection approaches those components as one connected life-safety system.</p>
+        <div class="system-focus__credential">
+          <strong>CORE + TANK</strong>
+          <span>Factory-trained installation and inspection capability</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fit-section section">
+    <div class="shell fit-grid">
+      <div class="reveal">
+        <p class="eyebrow">Where we fit</p>
+        <h2>Commercial spaces are never one-size-fits-all.</h2>
+      </div>
+      <div class="fit-list reveal">
+        {['Restaurants & commercial kitchens', 'New construction', 'Tenant improvements', 'Retail & office', 'Hospitality properties', 'Warehouse & industrial'].map((item, i) => <div><span>0{i + 1}</span>{item}</div>)}
+      </div>
+    </div>
+  </section>
+  <ContactBlock />
+</BaseLayout>

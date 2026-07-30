@@ -1,0 +1,69 @@
+---
+import BrandMark from './BrandMark.astro';
+import { site } from '../data/site';
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Field Work' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' }
+];
+---
+<header class="site-header" data-header>
+  <div class="utility">
+    <div class="shell utility__inner">
+      <span>Serving Columbia &amp; the surrounding region</span>
+      <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+    </div>
+  </div>
+  <div class="shell nav-row">
+    <BrandMark compact />
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {nav.map((item) => (
+        <a class:list={{ active: pathname === item.href }} href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+    <a class="button button--small nav-cta" href="/contact">Request service</a>
+    <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-button>
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-panel" data-mobile-panel>
+    <nav aria-label="Mobile navigation">
+      {nav.map((item, i) => (
+        <a href={item.href}><span>0{i + 1}</span>{item.label}</a>
+      ))}
+      <a class="mobile-phone" href={`tel:${site.phoneHref}`}>Call {site.phoneDisplay}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const button = document.querySelector('[data-menu-button]');
+  const panel = document.querySelector('[data-mobile-panel]');
+  const scrollBoundary = document.querySelector('.hero, .page-hero, .not-found');
+  let lastScrollY = window.scrollY;
+
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    header?.classList.toggle('menu-open', !open);
+    panel?.classList.toggle('open', !open);
+    document.documentElement.classList.toggle('nav-locked', !open);
+  });
+
+  const updateHeader = () => {
+    const currentScrollY = window.scrollY;
+    const hasPassedBoundary = scrollBoundary ? scrollBoundary.getBoundingClientRect().bottom <= 0 : false;
+    const isScrollingUp = currentScrollY < lastScrollY;
+
+    header?.classList.toggle('scrolled', currentScrollY > 32);
+    header?.classList.toggle('nav-hidden', hasPassedBoundary && !isScrollingUp);
+    lastScrollY = currentScrollY;
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+</script>

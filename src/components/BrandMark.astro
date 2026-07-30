@@ -1,0 +1,25 @@
+---
+interface Props {
+  compact?: boolean;
+  inverse?: boolean;
+}
+const { compact = false, inverse = false } = Astro.props;
+const logo = inverse
+  ? '/brand/legacy-logo-mono.svg'
+  : compact
+    ? '/brand/legacy-logo-mark.svg?v=2'
+    : '/brand/legacy-logo-full.svg?v=2';
+---
+<a class:list={['brand', { compact, inverse }]} href="/" aria-label="Legacy Fire Protection home">
+  <img class="brand__logo" src={logo} alt="Legacy Fire Protection" />
+</a>
+
+<style>
+  .brand { position:relative; isolation:isolate; display:inline-flex; align-items:center; width:10.8rem; padding:.22rem .42rem; text-decoration:none; }
+  .brand::before { content:''; position:absolute; z-index:-1; inset:-.5rem -.7rem; border-radius:50%; background:radial-gradient(ellipse, rgba(250,248,243,.38) 0%, rgba(198,34,45,.18) 42%, transparent 72%); filter:blur(.5rem); opacity:.65; }
+  .brand__logo { position:relative; display:block; width:100%; height:auto; filter:drop-shadow(0 .55rem .9rem rgba(0,0,0,.5)) drop-shadow(0 0 .6rem rgba(198,34,45,.24)); }
+  .compact { width:11.25rem; }
+  .inverse { width:13rem; background:white; box-shadow:0 10px 26px rgba(0,0,0,.16); }
+  .inverse::before { display:none; }
+  @media (max-width:640px) { .brand, .compact { width:7.6rem; } }
+</style>

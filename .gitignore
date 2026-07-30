@@ -1,0 +1,22 @@
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+
+# Astro build output and local caches
+dist/
+.astro/
+coverage/
+.omx/
+
+# Environment secrets (keep a deliberately sanitized example if added later)
+.env
+.env.*
+!.env.example
+
+# Logs and local OS/editor files
+*.log
+pnpm-debug.log*
+npm-debug.log*
+.DS_Store
+.idea/
+*.swp
