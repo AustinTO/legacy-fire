@@ -31,8 +31,50 @@ const marqueeItems = Array.from({ length: 6 }, () => marqueeServices).flat();
     </div>
   </section>
 
-  <section class="mobile-brand-reveal" aria-label="Legacy Fire Protection">
-    <img src="/brand/legacy_logo_full_white_text.svg?v=1" alt="Legacy Fire Protection" loading="lazy" />
+  <section id="brand-reveal" class="brand-reveal reveal" data-brand-reveal aria-label="Legacy Fire Protection">
+    <img class="brand-reveal__logo" src="/brand/legacy_logo_full_white_text.svg?v=1" alt="Legacy Fire Protection" loading="lazy" />
+  </section>
+
+  <script>
+    const brandReveal = document.querySelector('[data-brand-reveal]');
+    if (brandReveal) {
+      if (!('IntersectionObserver' in window)) {
+        brandReveal.classList.add('is-visible');
+      } else {
+        const brandObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              brandReveal.classList.add('is-visible');
+              brandObserver.unobserve(brandReveal);
+            }
+          });
+        }, { threshold: 0.08 });
+        brandObserver.observe(brandReveal);
+      }
+    }
+  </script>
+
+  <section class="section services-preview">
+    <div class="shell">
+      <SectionHeading eyebrow="Core services" title="The systems people count on when seconds matter." intro="Focused commercial fire protection for kitchens, workplaces, and the equipment people depend on in an emergency." />
+      <div class="service-stack">
+        {services.map((service) => (
+          <article class="service-card reveal">
+            <a href={service.href} aria-label={`Learn about ${service.title}`}>
+              <div class="service-card__image"><img src={service.image} alt="" loading="lazy" /></div>
+              <div class="service-card__body">
+                <span class="service-card__number">{service.number}</span>
+                <div>
+                  <h3>{service.title}</h3>
+                  <p>{service.short}</p>
+                </div>
+                <span class="service-card__arrow"><ArrowIcon /></span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
   </section>
 
   <section class="trust-band">
@@ -58,29 +100,6 @@ const marqueeItems = Array.from({ length: 6 }, () => marqueeServices).flat();
           <figure class="story-collage__detail"><img src="/images/legacy-system-tanks.webp" alt="Commercial kitchen suppression tanks and control components" loading="lazy" /></figure>
           <div class="story-collage__stamp"><span>Actual</span><strong>field work</strong><small>Columbia · SC</small></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section services-preview">
-    <div class="shell">
-      <SectionHeading eyebrow="Core services" title="The systems people count on when seconds matter." intro="Focused commercial fire protection for kitchens, workplaces, and the equipment people depend on in an emergency." />
-      <div class="service-stack">
-        {services.map((service) => (
-          <article class="service-card reveal">
-            <a href={service.href} aria-label={`Learn about ${service.title}`}>
-              <div class="service-card__image"><img src={service.image} alt="" loading="lazy" /></div>
-              <div class="service-card__body">
-                <span class="service-card__number">{service.number}</span>
-                <div>
-                  <h3>{service.title}</h3>
-                  <p>{service.short}</p>
-                </div>
-                <span class="service-card__arrow"><ArrowIcon /></span>
-              </div>
-            </a>
-          </article>
-        ))}
       </div>
     </div>
   </section>
