@@ -1,12 +1,13 @@
 ---
-import BrandMark from './BrandMark.astro';
 import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="shell footer__main">
     <div class="footer__brand">
-      <BrandMark inverse />
+      <a class="footer__logo" href="/" aria-label="Legacy Fire Protection home">
+        <img src="/brand/Legacy_logo_flat_white.svg?v=1" alt="Legacy Fire Protection" />
+      </a>
       <p>Commercial fire protection built with care, responsive service, and the long view.</p>
     </div>
     <div class="footer__column">
